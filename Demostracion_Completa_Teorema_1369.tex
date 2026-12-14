@@ -1,0 +1,264 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\setlength{\textwidth}{163mm}
+\setlength{\oddsidemargin}{-1.9mm}
+\setlength{\topmargin}{-15mm}
+\setlength{\textheight}{247mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt}
+\setlength{\emergencystretch}{4em}
+\sloppy
+
+\renewcommand{\refname}{Referencias}
+\renewcommand{\tablename}{Tabla}
+
+\newtheorem{teorema}{Teorema}[section]
+\newtheorem{lema}[teorema]{Lema}
+\newtheorem{proposicion}[teorema]{Proposición}
+\newtheorem{corolario}[teorema]{Corolario}
+\newenvironment{proof}[1][Demostración]{\par\noindent\textbf{#1.}\ }{\hfill$\square$\par\medskip}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+
+\title{\textbf{Demostración Completa y Autocontenida del Teorema \texttt{\#1369} de MILO}\\[0.45em]
+\large Semiestabilidad Impar de la Curva de Frey--Hellegouarch en la Rama \texttt{\#10 SC} (\texttt{semiestabilidad\_impar\_Frey\_SC10}, Sección 8.103)}
+\author{Guillermo Antonio Rojas Avilés\\
+\small MILO, Honda, Tolima, Colombia\\
+\small \url{https://cuadradosmagicos3x3.com/}}
+\date{13 de diciembre de 2026 (hora local de Honda, Tolima)}
+
+\begin{document}
+\maketitle
+
+% =====================================================================
+\section{Introducción y alcance del resultado}
+% =====================================================================
+
+Este documento presenta la \textbf{demostración completa, paso a paso y sin omisiones} del \textbf{Teorema~\texttt{\#1369}} del Índice Maestro de MILO (\texttt{\small semiestabilidad\_\allowbreak impar\_\allowbreak Frey\_\allowbreak SC10}, Sección~8.103), dentro del programa de investigación sobre el cuadrado mágico de cuadrados perfectos de orden $3 \times 3$ en el dominio estrictamente positivo ($+z^2 > 0$, $z \in \Z_{>0}$, ocho sumas mágicas iguales a $3 E$, primitividad).
+
+En la estratificación de MILO, los Niveles~1 ($E = p^{2a}$) y~2 ($E = p^{2a} q^{2b}$) están cerrados incondicionalmente. En el Nivel~3 ($N_3$, $E = p^{2a} q^{2b} r^{2c}$), la rama $c = 1$ mantiene abiertas $50/240$ configuraciones ($10$ simplemente centrales \texttt{SC} y $40$ triplemente no centrales \texttt{TNC}). En la configuración \texttt{\#10 SC} $(s_p = -1, s_q = -1)$ con exponente $k_p$ impar, la ecuación diofántica superviviente adopta la forma:
+\[
+  b_2^2 + W^2 = C_0, \qquad W = r^{2c}, \qquad C_0 = p^{k_p + 2 e_p}\, q^{2b},
+\]
+a la cual la Vía~C (Sección~8.103) asocia la curva elíptica de Frey--Hellegouarch $E_{\mathrm{Frey}} : Y^2 = X^3 + 2 b_2 X^2 + C_0 X$.
+
+\subsection{Enunciado completo del Teorema \texttt{\#1369} y motores estructurales}
+
+\begin{teorema}[Teorema \texttt{\#1369} — \texttt{semiestabilidad\_impar\_Frey\_SC10}]
+Sean $p, q, r, k_p, e_p, b, c, \ell \in \N$ tales que $\ell$ es primo impar ($2 < \ell$), $h_W = r^{2c}$, $h_{C_0} = p^{k_p + 2 e_p} q^{2b}$, y $\neg(\ell \mid p \land \ell \mid r)$, $\neg(\ell \mid q \land \ell \mid r)$. Entonces:
+\begin{enumerate}
+  \item Si $\ell \nmid p$, $\ell \nmid q$ y $\ell \nmid r$, entonces $\ell \nmid -64\, h_{C_0}^2 h_W^2$ en $\Z$ (buena reducción de $E_{\mathrm{Frey}}$ en $\ell$).
+  \item Si $(\ell \mid p \lor \ell \mid q) \land 0 < k_p + 2 e_p \land 0 < b$, o bien $\ell \mid r \land 0 < c$, entonces $\ell \nmid 16(h_{C_0} - 4 h_W^2)$ en $\Z$ (reducción multiplicativa, nunca aditiva, en $\ell$).
+\end{enumerate}
+\end{teorema}
+
+Además del teorema central, se demuestran y formalizan tres motores estructurales complementarios:
+\begin{itemize}
+  \item \textbf{Motor~1 (Puente de invariantes de Weierstrass):} derivación exacta de $c_4 = 16(C_0 - 4 W^2)$, $c_6 = 64 b_2 (C_0 + 8 W^2)$, $\Delta = -64 C_0^2 W^2$ y $c_4^3 - c_6^2 = 1728 \Delta$ a partir de $b_2^2 + W^2 = C_0$.
+  \item \textbf{Motor~2 (Necesidad estricta de hipótesis):} contraejemplos explícitos que demuestran que relajar $2 < \ell$, la coprimalidad $\neg(\ell \mid p \land \ell \mid r)$ o la positividad $0 < k_p + 2 e_p$ produce reducción aditiva ($\ell \mid c_4$).
+  \item \textbf{Motor~3 (Testigos aritméticos exactos):} verificación completa en $(p, q, r, k_p, e_p, b, c) = (5, 13, 17, 1, 0, 1, 1)$ y en ternas reales $b_2^2 + W^2 = C_0$ (incluyendo $(b_2, W, C_0) = (4, 3, 25)$ y $(36\,682, 29^2, 5 \cdot 16\,409^2)$).
+\end{itemize}
+
+\medskip
+\noindent\textbf{Delimitación honesta del alcance.}
+Todas las demostraciones de este documento son incondicionales bajo sus hipótesis explícitas y están verificadas en Lean~4.36.0 + Mathlib con \texttt{0 sorry}, \texttt{0 sorryAx}, sin \texttt{native\_decide} y solo axiomas estándar. \textbf{Quedan abiertos el cierre global de la rama \texttt{\#10 SC}, el cierre global de $N_3$ y el problema general $9/9$ con $\omega(E) \ge 4$.}
+
+% =====================================================================
+\section{Paso 1: Derivación del puente de invariantes de Weierstrass}
+% =====================================================================
+
+Consideremos una ecuación de Weierstrass de la forma $Y^2 = X^3 + a_2 X^2 + a_4 X$ (es decir, $a_1 = a_3 = a_6 = 0$) con $a_2 = 2 b_2$ y $a_4 = C_0$, bajo la ligadura diofántica $b_2^2 + W^2 = C_0$, de donde $b_2^2 = C_0 - W^2$.
+
+Según las fórmulas clásicas de Tate:
+\[
+  b_2^{\mathrm{w}} = a_1^2 + 4 a_2 = 4(2 b_2) = 8 b_2, \qquad
+  b_4^{\mathrm{w}} = 2 a_4 + a_1 a_3 = 2 C_0, \qquad
+  b_6^{\mathrm{w}} = a_3^2 + 4 a_6 = 0,
+\]
+\[
+  b_8^{\mathrm{w}} = a_1^2 a_6 + 4 a_2 a_6 - a_1 a_3 a_4 + a_2 a_3^2 - a_4^2 = -C_0^2.
+\]
+Sustituyendo $b_2^2 = C_0 - W^2$ calculamos los tres invariantes principales:
+
+\textbf{1.1. Cálculo de $c_4$:}
+\[
+  c_4 = (b_2^{\mathrm{w}})^2 - 24 b_4^{\mathrm{w}}
+      = (8 b_2)^2 - 24(2 C_0)
+      = 64 b_2^2 - 48 C_0
+      = 64(C_0 - W^2) - 48 C_0
+      = 16(C_0 - 4 W^2).
+\]
+
+\textbf{1.2. Cálculo de $c_6$:}
+\begin{align*}
+  c_6 &= -(b_2^{\mathrm{w}})^3 + 36 b_2^{\mathrm{w}} b_4^{\mathrm{w}} - 216 b_6^{\mathrm{w}}
+       = -(8 b_2)^3 + 36(8 b_2)(2 C_0) \\
+      &= -512 b_2 \cdot b_2^2 + 576 b_2 C_0
+       = -512 b_2(C_0 - W^2) + 576 b_2 C_0
+       = 64 b_2(C_0 + 8 W^2).
+\end{align*}
+
+\textbf{1.3. Cálculo del discriminante $\Delta$:}
+\begin{align*}
+  \Delta &= -(b_2^{\mathrm{w}})^2 b_8^{\mathrm{w}} - 8(b_4^{\mathrm{w}})^3 - 27(b_6^{\mathrm{w}})^2 + 9 b_2^{\mathrm{w}} b_4^{\mathrm{w}} b_6^{\mathrm{w}} \\
+         &= -(8 b_2)^2(-C_0^2) - 8(2 C_0)^3
+          = 64 b_2^2 C_0^2 - 64 C_0^3
+          = 64 C_0^2(b_2^2 - C_0)
+          = -64 C_0^2 W^2.
+\end{align*}
+
+\textbf{1.4. Verificación de $c_4^3 - c_6^2 = 1728 \Delta$:}
+Expandiendo algebraicamente ambos miembros en función de $(C_0, W^2)$ (usando $b_2^2 = C_0 - W^2$):
+\begin{align*}
+  c_4^3 - c_6^2 &= 4096(C_0 - 4 W^2)^3 - 4096 b_2^2 (C_0 + 8 W^2)^2 \\
+  &= 4096\bigl[(C_0^3 - 12 C_0^2 W^2 + 48 C_0 W^4 - 64 W^6) - (C_0 - W^2)(C_0^2 + 16 C_0 W^2 + 64 W^4)\bigr] \\
+  &= 4096\bigl[(-12 - 15) C_0^2 W^2 + (48 - 48) C_0 W^4 + (-64 + 64) W^6\bigr] \\
+  &= 4096(-27 C_0^2 W^2) = -110\,592\, C_0^2 W^2 = 1728(-64 C_0^2 W^2) = 1728\,\Delta.
+\end{align*}
+En particular, $\Delta$ depende \emph{únicamente} de $C_0$ y $W$ (desaparece $b_2$). Esto es crucial para la teoría modular porque el soporte primo impar de $\Delta$ coincide exactamente con $\{p, q, r\}$.
+
+% =====================================================================
+\section{Paso 2: Lemas aritméticos de primalidad en $\N$ y en $\Z$}
+% =====================================================================
+
+\begin{lema}[Divisibilidad de una potencia en $\N$]
+\label{lem:pow}
+Si $\ell \in \N$ es primo y $\ell \mid r^n$ para algún $r, n \in \N$, entonces $\ell \mid r$.
+\end{lema}
+\begin{proof}
+Por inducción en $n$. Si $n = 0$, entonces $\ell \mid 1$, lo cual fuerza $\ell = 1$, contradiciendo que $\ell$ es primo. Si $n = k + 1$, entonces $\ell \mid r^k \cdot r$; por primalidad de $\ell$ se tiene $\ell \mid r^k$ (de donde $\ell \mid r$ por hipótesis de inducción) o $\ell \mid r$.
+\end{proof}
+
+\begin{lema}[Primalidad en $\Z$ para divisores primos naturales]
+\label{lem:zmul}
+Si $\ell \in \N$ es primo y $(\ell : \Z) \mid a b$ con $a, b \in \Z$, entonces $(\ell : \Z) \mid a$ o $(\ell : \Z) \mid b$.
+\end{lema}
+\begin{proof}
+Si $a b = \ell k$ en $\Z$, tomando valores absolutos en $\N$ resulta $|a|\,|b| = \ell\,|k|$, luego $\ell \mid |a|\,|b|$ en $\N$. Como $\ell$ es primo, $\ell \mid |a|$ o $\ell \mid |b|$. Si $|a| = \ell t$, entonces $a = \pm \ell t$, por lo que $(\ell : \Z) \mid a$; análogamente si $\ell \mid |b|$.
+\end{proof}
+
+\begin{lema}[Exclusión de potencias de $2$]
+\label{lem:not2}
+Si $\ell \in \N$ es primo con $2 < \ell$, entonces $\ell \nmid 2$, $\ell \nmid 4$, $\ell \nmid 16$ y $\ell \nmid 64$.
+\end{lema}
+\begin{proof}
+Si $\ell \mid 2$, como $2 > 0$ se sigue $\ell \le 2$, contradiciendo $2 < \ell$. Aplicando el Lema~\ref{lem:pow} a $4 = 2^2$, $16 = 2^4$ y $64 = 2^6$ se obtienen las tres no-divisibilidades restantes.
+\end{proof}
+
+% =====================================================================
+\section{Paso 3: Demostración de la Parte 1 (Buena reducción fuera de $\{p, q, r\}$)}
+% =====================================================================
+
+Supongamos que $\ell$ es primo con $2 < \ell$, $h_W = r^{2c}$, $h_{C_0} = p^{k_p + 2 e_p} q^{2b}$, y $\ell \nmid p$, $\ell \nmid q$, $\ell \nmid r$. Queremos probar $\ell \nmid -64\, h_{C_0}^2 h_W^2$ en $\Z$.
+
+Supongamos por reducción al absurdo que existe $k \in \Z$ tal que
+\[
+  -64\, h_{C_0}^2 h_W^2 = \ell k.
+\]
+Multiplicando por $-1$ se obtiene $64\, h_{C_0}^2 h_W^2 = \ell(-k)$ en $\Z$. Como $64\, h_{C_0}^2 h_W^2 \in \N$, deducimos la divisibilidad en $\N$:
+\[
+  \ell \mid 64 \cdot h_{C_0}^2 \cdot h_W^2.
+\]
+Aplicando la primalidad de $\ell$ en $\N$ al producto $(64 \cdot h_{C_0}^2) \cdot h_W^2$:
+\begin{itemize}
+  \item \textbf{Rama A ($\ell \mid h_W^2$):} por el Lema~\ref{lem:pow}, $\ell \mid h_W = r^{2c}$, y aplicando de nuevo el Lema~\ref{lem:pow} resulta $\ell \mid r$, contradiciendo $\ell \nmid r$.
+  \item \textbf{Rama B ($\ell \mid 64 \cdot h_{C_0}^2$):} por primalidad de $\ell$, o bien $\ell \mid 64$ (imposible por el Lema~\ref{lem:not2}), o bien $\ell \mid h_{C_0}^2$. En este último caso el Lema~\ref{lem:pow} da $\ell \mid h_{C_0} = p^{k_p + 2 e_p} q^{2b}$, luego $\ell \mid p^{k_p + 2 e_p}$ o $\ell \mid q^{2b}$. Aplicando una vez más el Lema~\ref{lem:pow} concluimos $\ell \mid p$ o $\ell \mid q$, contradiciendo las hipótesis.
+\end{itemize}
+Todas las ramas cierran en contradicción. Luego $\ell \nmid \Delta = -64\, h_{C_0}^2 h_W^2$: la curva $E_{\mathrm{Frey}}$ tiene \textbf{buena reducción} en todo primo impar $\ell \notin \{p, q, r\}$.
+
+% =====================================================================
+\section{Paso 4: Demostración de la Parte 2 (Reducción multiplicativa en $\{p, q, r\}$)}
+% =====================================================================
+
+Supongamos ahora que $\ell$ divide a uno de los primos del soporte con exponente estrictamente positivo:
+\[
+  \bigl((\ell \mid p \lor \ell \mid q) \land 0 < k_p + 2 e_p \land 0 < b\bigr) \;\lor\; \bigl(\ell \mid r \land 0 < c\bigr),
+\]
+y supongamos por contradicción que $(\ell : \Z) \mid 16(h_{C_0} - 4 h_W^2)$.
+
+Por el Lema~\ref{lem:zmul}, $(\ell : \Z) \mid 16$ o $(\ell : \Z) \mid (h_{C_0} - 4 h_W^2)$. El primer caso implica $\ell \mid 16$ en $\N$, imposible por el Lema~\ref{lem:not2}. Por tanto existe $k_2 \in \Z$ tal que
+\[
+  h_{C_0} - 4 h_W^2 = \ell k_2.
+\]
+Analizamos los dos subcasos exhaustivos:
+
+\textbf{Subcaso 4.1: $(\ell \mid p \lor \ell \mid q)$ con $0 < k_p + 2 e_p$ y $0 < b$.}
+\begin{itemize}
+  \item Si $\ell \mid p$, como $k_p + 2 e_p \ge 1$, entonces $\ell \mid p^{k_p + 2 e_p}$ y por ende $\ell \mid p^{k_p + 2 e_p} q^{2b} = h_{C_0}$.
+  \item Si $\ell \mid q$, como $2 b \ge 2 \ge 1$, entonces $\ell \mid q^{2b}$ y por ende $\ell \mid h_{C_0}$.
+\end{itemize}
+En ambos casos existe $k_1 \in \Z$ tal que $h_{C_0} = \ell k_1$. Restando las dos igualdades obtenemos:
+\[
+  4 h_W^2 = h_{C_0} - (h_{C_0} - 4 h_W^2) = \ell(k_1 - k_2),
+\]
+luego $\ell \mid 4 h_W^2$ en $\N$. Como $\ell \nmid 4$ (Lema~\ref{lem:not2}), resulta $\ell \mid h_W^2$; aplicando dos veces el Lema~\ref{lem:pow} sobre $h_W = r^{2c}$ concluimos $\ell \mid r$. Así tenemos $(\ell \mid p \land \ell \mid r)$ o $(\ell \mid q \land \ell \mid r)$, contradiciendo las hipótesis de coprimalidad $\neg(\ell \mid p \land \ell \mid r)$ y $\neg(\ell \mid q \land \ell \mid r)$.
+
+\textbf{Subcaso 4.2: $\ell \mid r$ con $0 < c$.}
+Como $2 c \ge 2 \ge 1$, se sigue $\ell \mid r^{2c} = h_W$, luego $(\ell : \Z) \mid h_W$ y por tanto $(\ell : \Z) \mid 4 h_W^2$: existe $k_2' \in \Z$ con $4 h_W^2 = \ell k_2'$. Sumando con $h_{C_0} - 4 h_W^2 = \ell k_2$ obtenemos:
+\[
+  h_{C_0} = (h_{C_0} - 4 h_W^2) + 4 h_W^2 = \ell(k_2 + k_2'),
+\]
+de donde $\ell \mid h_{C_0} = p^{k_p + 2 e_p} q^{2b}$ en $\N$. Por primalidad de $\ell$ y el Lema~\ref{lem:pow}, resulta $\ell \mid p$ o $\ell \mid q$. Junto con $\ell \mid r$, esto contradice nuevamente $\neg(\ell \mid p \land \ell \mid r)$ o $\neg(\ell \mid q \land \ell \mid r)$.
+
+Queda así demostrado que $\ell \nmid c_4 = 16(h_{C_0} - 4 h_W^2)$. Puesto que $\ell \mid \Delta$ y $\ell \nmid c_4$, la curva $E_{\mathrm{Frey}}$ tiene \textbf{reducción multiplicativa} en todo primo $\ell \in \{p, q, r\}$, completando la prueba de semiestabilidad impar.
+
+% =====================================================================
+\section{Paso 5: Análisis de necesidad de hipótesis y testigos exactos}
+% =====================================================================
+
+\subsection{Contraejemplos que prueban la necesidad de cada hipótesis}
+\begin{enumerate}
+  \item \textbf{Hipótesis $2 < \ell$:} tomando $\ell = 2$, $h_{C_0} = 845$, $h_W = 289$, tanto $\Delta = -3\,816\,709\,249\,600$ como $c_4 = -5\,331\,824$ son pares ($2 \mid \Delta$ y $2 \mid c_4$). En $\ell = 2$ la curva $E_{\mathrm{Frey}}$ presenta reducción aditiva.
+  \item \textbf{Hipótesis de coprimalidad $\neg(\ell \mid p \land \ell \mid r)$:} si $p = r = \ell = 5$, $q = 13$, $k_p = b = c = 1$, $e_p = 0$, entonces $h_{C_0} = 5 \cdot 13^2 = 845$, $h_W = 5^2 = 25$, y $c_4 = 16(845 - 4 \cdot 625) = 16(-1655) = -26\,480 = 5 \cdot (-5296)$, luego $5 \mid c_4$ y $5 \mid \Delta$.
+  \item \textbf{Hipótesis $0 < k_p + 2 e_p$:} si $k_p = e_p = 0$ con $(p, q, r, b, c) = (5, 13, 17, 1, 1)$ y $\ell = 5$, se cumple $5 \mid p$ y $0 < b$, pero $h_{C_0} = 13^2 = 169$ y $h_W = 289$; entonces
+  \[
+    c_4 = 16(169 - 4 \cdot 289^2) = 16(169 - 334\,084) = 16(-333\,915) = -5\,342\,640 = 5 \cdot (-1\,068\,528),
+  \]
+  por lo que $5 \mid c_4$ y la conclusión falla.
+\end{enumerate}
+
+\subsection{Testigos aritméticos exactos verificados en SymPy y Lean 4}
+\begin{itemize}
+  \item \textbf{Terna de Frey pequeña:} $(b_2, W, C_0) = (4, 3, 25)$ satisface $4^2 + 3^2 = 25$, dando $c_4 = 16(25 - 36) = -176$, $c_6 = 64 \cdot 4(25 + 72) = 24\,832$, $\Delta = -64 \cdot 625 \cdot 9 = -360\,000$, y $(-176)^3 - 24\,832^2 = -622\,080\,000 = 1728(-360\,000)$.
+  \item \textbf{Terna de la Sección 8.103:} $(b_2, W, C_0) = (36\,682,\; 29^2,\; 5 \cdot 16\,409^2)$ satisface $36\,682^2 + 841^2 = 1\,346\,276\,405 = 5 \cdot 16\,409^2$, con $c_4 = 21\,495\,156\,496$, $c_6 = 3\,173\,866\,684\,246\,144$, $\Delta = -82\,042\,792\,542\,528\,529\,160\,065\,600$, y $c_4^3 - c_6^2 = 1728\Delta$.
+  \item \textbf{Soporte triprimo $(p, q, r) = (5, 13, 17)$ con $k_p = b = c = 1, e_p = 0$:} $h_{C_0} = 845$, $h_W = 289$, $c_4 = -5\,331\,824$, $\Delta = -3\,816\,709\,249\,600$. Se verifica:
+  \[
+    \Delta \not\equiv 0 \pmod{\ell} \;\;(\ell \in \{3, 7, 11, 19\}), \qquad
+    \Delta \equiv 0 \text{ y } c_4 \not\equiv 0 \pmod{\ell} \;\;(\ell \in \{5, 13, 17\}).
+  \]
+\end{itemize}
+
+% =====================================================================
+\section{Paso 6: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+% =====================================================================
+
+Cada paso de esta demostración tiene correspondencia directa en los dos archivos Lean~4.36.0 + Mathlib adjuntos:
+\begin{itemize}
+  \item \texttt{\small Teorema1369SemiestabilidadFrey.lean}: formaliza los lemas \texttt{nat\_prime\_dvd\_of\_dvd\_pow} (Paso~2), \texttt{int\_prime\_dvd\_mul} (Paso~2) y el Teorema~\texttt{\#1369} \texttt{semiestabilidad\_impar\_Frey\_SC10} (Pasos~3 y~4), usando únicamente \texttt{[propext, Classical.choice, Quot.sound]}.
+  \item \texttt{\small Teorema1369SemiestabilidadFreyVerificado.lean}: importa el módulo puro y certifica \texttt{puente\_invariantes\_Weierstrass\_Frey\_1369} (Paso~1), \texttt{necesidad\_hipotesis\_1369} (Paso~5.1), \texttt{testigos\_aritmeticos\_Frey\_SC10\_1369} (Paso~5.2) y el Teorema Maestro \texttt{teorema\_maestro\_1369\_semiestabilidad\_Frey}.
+\end{itemize}
+
+Ambos módulos compilaron en serie (\texttt{LEAN\_NUM\_THREADS=1}, \texttt{-j 1}) con \texttt{EXIT\_CODE\_PURO = 0}, \texttt{EXIT\_CODE\_VERIFICADO = 0}, \texttt{0 sorry}, \texttt{0 sorryAx}, \texttt{0 native\_decide} y \texttt{LEAN\_ACTIVOS: 0}.
+
+\textbf{Cierre explícito de alcance:} el Teorema~\texttt{\#1369} establece la semiestabilidad impar de $E_{\mathrm{Frey}}$ en \texttt{\#10 SC}, lo que prepara el análisis modular de la Vía~C (reducción de niveles de Serre), pero no cierra por sí solo el régimen $\gcd(k_p + 2 e_p, b, c) = 1$, ni la rama $s_p = +1$ de \texttt{\#10 SC}, ni el cierre global de $N_3$ ni el problema $9/9$ general ($\omega(E) \ge 4$).
+
+\begin{thebibliography}{9}
+\bibitem{Bremner1999}
+A. Bremner, \emph{On squares of squares}, Acta Arithmetica \textbf{88} (1999), 289--297.
+\bibitem{Cain2019}
+J. Cain, \emph{The $3 \times 3$ Magic Square of Squares Problem}, nota técnica (2019).
+\bibitem{RomeYamagishi2023}
+N. Rome y S. Yamagishi, \emph{On the $3 \times 3$ magic square of squares}, arXiv:2306.03893 (2023).
+\bibitem{AuelSinger2024}
+A. Auel y A. Singer, \emph{Geometry of $3 \times 3$ magic squares of squares} (2024).
+\bibitem{MILOFuente1369}
+G. A. Rojas Avilés, \emph{Fuente interna MILO:} {\small\ttfamily FORMAL\_\allowbreak N3/\allowbreak ViaC\_\allowbreak FreyModular\_\allowbreak y\_\allowbreak CierreParidadSC10\_\allowbreak 8\_\allowbreak 103.lean}, L417--L502 (Sección~8.103).
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,207 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\setlength{\textwidth}{163mm}
+\setlength{\oddsidemargin}{-1.9mm}
+\setlength{\topmargin}{-15mm}
+\setlength{\textheight}{247mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt}
+\setlength{\emergencystretch}{4em}
+\sloppy
+
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\tablename}{Tabla}
+
+\newtheorem{teorema}{Teorema}[section]
+\newtheorem{lema}[teorema]{Lema}
+\newtheorem{proposicion}[teorema]{Proposición}
+\newtheorem{observacion}[teorema]{Observación}
+\newenvironment{proof}[1][Demostración]{\par\noindent\textbf{#1.}\ }{\hfill$\square$\par\medskip}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+
+\title{\textbf{Semiestabilidad Impar de la Curva de Frey--Hellegouarch en la Rama \texttt{\#10 SC} del Nivel 3 de MILO}\\[0.45em]
+\large Teorema \texttt{\#1369} del Índice Maestro de MILO (\texttt{semiestabilidad\_impar\_Frey\_SC10})}
+\author{Guillermo Antonio Rojas Avilés\\
+\small MILO, Honda, Tolima, Colombia\\
+\small \url{https://cuadradosmagicos3x3.com/}}
+\date{13 de diciembre de 2026 (hora local de Honda, Tolima)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+En el estudio del problema abierto del cuadrado mágico de cuadrados perfectos de orden $3 \times 3$ en el dominio estrictamente positivo ($+z^2 > 0$, $z \in \Z_{>0}$, ocho sumas mágicas iguales a $3E$ y primitividad), la rama abierta \texttt{\#10 SC} ($c = 1$, Nivel~3, $E = p^{2a} q^{2b} r^{2c}$) reduce sus soluciones supervivientes de exponente $k_p$ impar a la ecuación diofántica $b_2^2 + W^2 = C_0$, con $W = r^{2c}$ y $C_0 = p^{k_p + 2 e_p} q^{2b}$. A dicha ecuación se asocia la curva elíptica de Frey--Hellegouarch (modelo de Bennett--Skinner) $E_{\mathrm{Frey}} : Y^2 = X^3 + 2 b_2 X^2 + C_0 X$, cuyos invariantes exactos de Weierstrass son $c_4 = 16(C_0 - 4 W^2)$, $c_6 = 64 b_2 (C_0 + 8 W^2)$ y $\Delta = -64 C_0^2 W^2$. En este artículo demostramos incondicionalmente el \textbf{Teorema~\texttt{\#1369}} (\texttt{semiestabilidad\_impar\_Frey\_SC10}): para todo primo impar $\ell > 2$ con $\neg(\ell \mid p \land \ell \mid r)$ y $\neg(\ell \mid q \land \ell \mid r)$, la curva $E_{\mathrm{Frey}}$ tiene \emph{buena reducción} fuera de $\{p, q, r\}$ ($\ell \nmid \Delta$) y \emph{reducción multiplicativa} (nunca aditiva) en cada primo $\ell \in \{p, q, r\}$ con exponentes positivos ($\ell \nmid c_4$). Se incluyen además la derivación completa del puente de Weierstrass, contraejemplos aritméticos que prueban la necesidad estricta de cada hipótesis, testigos numéricos exactos verificados en SymPy y la verificación formal completa en Lean~4.36.0 + Mathlib con código de salida~$0$, $0$~\texttt{sorry}, $0$~\texttt{sorryAx}, sin \texttt{native\_decide} y exclusivamente sobre axiomas estándar.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} Cuadrado mágico de cuadrados $3 \times 3$; Nivel~3 ($N_3$); curva de Frey--Hellegouarch; invariantes de Weierstrass; semiestabilidad impar; verificación formal en Lean~4.
+
+% =====================================================================
+\section{Introducción y alcance del resultado}
+% =====================================================================
+
+El problema del cuadrado mágico de cuadrados perfectos de orden $3 \times 3$ —formulado por Lucas y estudiado en la literatura moderna por Bremner~\cite{Bremner1999}, Cain~\cite{Cain2019}, Rome y Yamagishi~\cite{RomeYamagishi2023} y Auel y Singer~\cite{AuelSinger2024}— pregunta si existen nueve enteros positivos distintos $z_1, \dots, z_9 \in \Z_{>0}$ cuyos cuadrados estrictamente positivos $z_i^2 > 0$ forman una matriz $3 \times 3$ con las ocho sumas mágicas (tres filas, tres columnas y dos diagonales) iguales a $3 E$, donde $E = z_{2,2}^2 > 0$ es el cuadrado central. Sin pérdida de generalidad se impone la \emph{primitividad} $\gcd(z_1, \dots, z_9) = 1$, lo que fuerza que $E$ sea impar y que todo divisor primo de $E$ sea congruente con $1 \pmod 4$.
+
+Dentro del programa \textbf{MILO}, el problema se estratifica según $\omega(E)$, el número de primos distintos que dividen al centro $E$:
+\begin{itemize}
+  \item \textbf{Nivel~1 ($N_1$, $\omega(E) = 1$)} y \textbf{Nivel~2 ($N_2$, $\omega(E) = 2$):} cerrados incondicionalmente y certificados formalmente en Lean~4.
+  \item \textbf{Nivel~3 ($N_3$, $\omega(E) = 3$, $E = p^{2a} q^{2b} r^{2c}$):} clasificado según el número $c \in \{0, 1, 2, 3, 4\}$ de ejes compartidos. En la rama $c = 1$ se han cerrado $190/240$ configuraciones; entre las $10$ configuraciones simplemente centrales (\texttt{SC}) abiertas destaca \texttt{\#10 SC}, donde la Sección~8.103 (Vía~C, método modular) introduce la curva de Frey--Hellegouarch $E_{\mathrm{Frey}}$ sobre la ecuación superviviente $b_2^2 + W^2 = C_0$.
+\end{itemize}
+
+\begin{teorema}[Teorema \texttt{\#1369} — \texttt{semiestabilidad\_impar\_Frey\_SC10}]
+\label{thm:1369}
+Sean $p, q, r, k_p, e_p, b, c, \ell \in \N$ tales que $\ell$ es primo impar ($2 < \ell$), $h_W = r^{2c}$, $h_{C_0} = p^{k_p + 2 e_p} q^{2b}$, y se satisfacen las coprimalidades locales $\neg(\ell \mid p \land \ell \mid r)$ y $\neg(\ell \mid q \land \ell \mid r)$. Entonces:
+\begin{enumerate}
+  \item \textbf{Buena reducción fuera de $\{p, q, r\}$:} si $\ell \nmid p$, $\ell \nmid q$ y $\ell \nmid r$, entonces
+  \[
+    \ell \nmid \Delta = -64\, h_{C_0}^2\, h_W^2.
+  \]
+  \item \textbf{Reducción multiplicativa en $\{p, q, r\}$:} si $(\ell \mid p \lor \ell \mid q)$ con $0 < k_p + 2 e_p$ y $0 < b$, o bien $\ell \mid r$ con $0 < c$, entonces
+  \[
+    \ell \nmid c_4 = 16\,(h_{C_0} - 4\, h_W^2).
+  \]
+\end{enumerate}
+\end{teorema}
+
+\medskip
+\noindent\textbf{Delimitación honesta del alcance.}
+El Teorema~\ref{thm:1369} certifica incondicionalmente la semiestabilidad en \emph{todo primo impar $\ell > 2$} de la curva de Frey--Hellegouarch $E_{\mathrm{Frey}}$ asociada a la ecuación diofántica $b_2^2 + W^2 = C_0$ de la rama \texttt{\#10 SC}, junto con sus invariantes de Weierstrass, contraejemplos de necesidad y testigos aritméticos. \textbf{Este resultado no cierra globalmente la rama \texttt{\#10 SC}, ni el Nivel~3 ($N_3$), ni el problema general $9/9$ para centros con $\omega(E) \ge 4$}, los cuales permanecen explícitamente abiertos (en particular, en \texttt{\#10 SC} queda abierto el régimen $\gcd(k_p + 2 e_p, b, c) = 1$ y la subrama $s_p = +1$).
+
+% =====================================================================
+\section{Reducción diofántica y puente de Weierstrass}
+% =====================================================================
+
+En la subrama $(s_p = -1, s_q = -1)$ de \texttt{\#10 SC}, las identidades gaussianas del Nivel~3 con $k_p$ impar conducen a la ecuación diofántica de suma de dos cuadrados:
+\[
+  b_2^2 + W^2 = C_0, \qquad W = r^{2c}, \qquad C_0 = p^{k_p + 2 e_p}\, q^{2b},
+\]
+donde $p, q, r$ son primos impares distintos congruentes con $1 \pmod 4$. Siguiendo la construcción de Bennett--Skinner para ecuaciones ternarias de firma $(n, n, 2)$, se asocia el modelo de Weierstrass:
+\[
+  E_{\mathrm{Frey}} : Y^2 = X^3 + 2 b_2 X^2 + C_0 X.
+\]
+
+\begin{proposicion}[Puente algebraico de invariantes de Weierstrass]
+\label{prop:weierstrass}
+Para todo $b_2, W, C_0 \in \Z$ con $b_2^2 + W^2 = C_0$, poniendo $a_2 = 2 b_2$, $a_4 = C_0$, $b_2^{\mathrm{w}} = 4 a_2$, $b_4^{\mathrm{w}} = 2 a_4$ y $b_8^{\mathrm{w}} = -a_4^2$, los invariantes $c_4 = (b_2^{\mathrm{w}})^2 - 24 b_4^{\mathrm{w}}$, $c_6 = -(b_2^{\mathrm{w}})^3 + 36 b_2^{\mathrm{w}} b_4^{\mathrm{w}}$ y $\Delta = -(b_2^{\mathrm{w}})^2 b_8^{\mathrm{w}} - 8 (b_4^{\mathrm{w}})^3$ satisfacen idénticamente:
+\[
+  c_4 = 16\,(C_0 - 4 W^2), \qquad
+  c_6 = 64\, b_2\,(C_0 + 8 W^2), \qquad
+  \Delta = -64\, C_0^2\, W^2, \qquad
+  c_4^3 - c_6^2 = 1728\,\Delta.
+\]
+\end{proposicion}
+
+\begin{proof}
+Sustituyendo $b_2^2 = C_0 - W^2$ en las fórmulas estándar de Tate se obtiene directamente:
+\begin{align*}
+  c_4 &= (8 b_2)^2 - 48 C_0 = 64(C_0 - W^2) - 48 C_0 = 16(C_0 - 4 W^2),\\
+  c_6 &= -(8 b_2)^3 + 36(8 b_2)(2 C_0) = -512 b_2(C_0 - W^2) + 576 b_2 C_0 = 64 b_2(C_0 + 8 W^2),\\
+  \Delta &= -(8 b_2)^2(-C_0^2) - 8(2 C_0)^3 = 64 C_0^2(b_2^2 - C_0) = -64 C_0^2 W^2.
+\end{align*}
+La identidad $c_4^3 - c_6^2 = 1728 \Delta$ es una identidad polinómica universal en $(a_2, a_4)$. Obsérvese que la variable $b_2$ se cancela por completo en $\Delta$: todos los divisores primos impares de $\Delta$ pertenecen exclusivamente al soporte $\{p, q, r\}$.
+\end{proof}
+
+% =====================================================================
+\section{Demostración del Teorema \texttt{\#1369} y necesidad de hipótesis}
+% =====================================================================
+
+Recordemos dos lemas elementales sobre primos $\ell$: (i) si $\ell \mid a^n$ en $\N$, entonces $\ell \mid a$ (por inducción en $n$); (ii) si $\ell \mid a b$ en $\Z$, entonces $\ell \mid a$ o $\ell \mid b$ (reduciendo a valores absolutos en $\N$). Como $\ell$ es primo con $2 < \ell$, necesariamente $\ell \nmid 2$, y por (i) se deduce $\ell \nmid 4$, $\ell \nmid 16$ y $\ell \nmid 64$.
+
+\begin{proof}[Demostración del Teorema~\ref{thm:1369}]
+\textbf{Parte 1 (Buena reducción fuera de $\{p, q, r\}$).}
+Supongamos $\ell \nmid p$, $\ell \nmid q$, $\ell \nmid r$ y, por reducción al absurdo, que $\ell \mid -64\, h_{C_0}^2 h_W^2$ en $\Z$. Cambiando signo al cociente obtenemos $\ell \mid 64\, h_{C_0}^2 h_W^2$ en $\N$. Como $\ell$ es primo y $\ell \nmid 64$, se sigue $\ell \mid h_{C_0}^2$ o $\ell \mid h_W^2$, luego $\ell \mid h_{C_0}$ o $\ell \mid h_W$.
+\begin{itemize}
+  \item Si $\ell \mid h_{C_0} = p^{k_p + 2 e_p} q^{2b}$, entonces $\ell \mid p$ o $\ell \mid q$, contradicción.
+  \item Si $\ell \mid h_W = r^{2c}$, entonces $\ell \mid r$, contradicción.
+\end{itemize}
+Por tanto $\ell \nmid \Delta$, lo que certifica buena reducción de $E_{\mathrm{Frey}}$ en $\ell$.
+
+\textbf{Parte 2 (Reducción multiplicativa en $\{p, q, r\}$).}
+Supongamos por contradicción que $\ell \mid 16(h_{C_0} - 4 h_W^2)$ en $\Z$. Como $\ell \nmid 16$, el lema de primalidad en $\Z$ fuerza $\ell \mid (h_{C_0} - 4 h_W^2)$. Distinguimos los dos casos:
+\begin{itemize}
+  \item \emph{Caso $\ell \mid p$ o $\ell \mid q$ (con $0 < k_p + 2 e_p$ y $0 < b$):} entonces $\ell \mid h_{C_0} = p^{k_p + 2 e_p} q^{2b}$. Restando $\ell \mid (h_{C_0} - 4 h_W^2)$ se obtiene $\ell \mid 4 h_W^2$ en $\Z$ y por tanto en $\N$. Como $\ell \nmid 4$, resulta $\ell \mid h_W = r^{2c}$, de donde $\ell \mid r$. Esto contradice $\neg(\ell \mid p \land \ell \mid r)$ (si $\ell \mid p$) o $\neg(\ell \mid q \land \ell \mid r)$ (si $\ell \mid q$).
+  \item \emph{Caso $\ell \mid r$ (con $0 < c$):} entonces $\ell \mid h_W = r^{2c}$, luego $\ell \mid 4 h_W^2$. Sumando $\ell \mid (h_{C_0} - 4 h_W^2)$ se obtiene $\ell \mid h_{C_0} = p^{k_p + 2 e_p} q^{2b}$ en $\N$, de donde $\ell \mid p$ o $\ell \mid q$, contradiciendo nuevamente las hipótesis de coprimalidad.
+\end{itemize}
+En todos los casos $\ell \nmid c_4$: al ser $\ell \mid \Delta$ y $\ell \nmid c_4$, la reducción de $E_{\mathrm{Frey}}$ en $\ell$ es estrictamente multiplicativa (semiestable) y nunca aditiva.
+\end{proof}
+
+\subsection{Necesidad estricta de cada hipótesis y testigos verificados}
+
+Ninguna de las tres hipótesis aritméticas del Teorema~\ref{thm:1369} es redundante, como demuestran los siguientes contraejemplos exactos (formalizados en \texttt{necesidad\_hipotesis\_1369}):
+\begin{enumerate}
+  \item \textbf{Necesidad de $2 < \ell$:} para $\ell = 2$ con $(p, q, r, k_p, e_p, b, c) = (5, 13, 17, 1, 0, 1, 1)$ ($h_{C_0} = 845$, $h_W = 289$), se tiene $2 \mid \Delta = -3\,816\,709\,249\,600$ y $2 \mid c_4 = -5\,331\,824$ (reducción aditiva en $2$).
+  \item \textbf{Necesidad de la coprimalidad $\neg(\ell \mid p \land \ell \mid r)$:} si $p = r = \ell = 5$, $q = 13$, $k_p = b = c = 1$, $e_p = 0$, entonces $h_{C_0} = 845$, $h_W = 25$, y simultáneamente $5 \mid \Delta$ y $5 \mid c_4 = 16(845 - 2500) = -26\,480$.
+  \item \textbf{Necesidad de $0 < k_p + 2 e_p$:} si $k_p = e_p = 0$ con $(p, q, r, b, c) = (5, 13, 17, 1, 1)$ y $\ell = 5$, entonces $5 \mid p$ pero $h_{C_0} = 13^2 = 169$, $h_W = 289$, y $c_4 = 16(169 - 4 \cdot 289^2) = -5\,342\,640 = 5 \cdot (-1\,068\,528)$, luego $5 \mid c_4$.
+\end{enumerate}
+
+La Tabla~\ref{tab:testigos1369} resume los testigos exactos en $(p, q, r, k_p, e_p, b, c) = (5, 13, 17, 1, 0, 1, 1)$, donde $h_{C_0} = 845$, $h_W = 289$, $c_4 = -5\,331\,824$ y $\Delta = -3\,816\,709\,249\,600$.
+
+\begin{table}[ht]
+\centering
+\caption{Comportamiento de reducción de $E_{\mathrm{Frey}}$ en $(p, q, r) = (5, 13, 17)$, $h_{C_0} = 845$, $h_W = 289$.}
+\label{tab:testigos1369}
+\small
+\begin{tabular}{r c c r l}
+\hline
+Primo $\ell$ & $\ell \mid \Delta$ & $\ell \mid c_4$ & $c_4 \bmod \ell$ & Tipo de reducción \\
+\hline
+$2$  & Sí & Sí & $0$  & Aditiva (excluida por $2 < \ell$) \\
+$3$  & No & No & $1$  & Buena reducción \\
+$5$  & Sí & No & $1$  & Multiplicativa (semiestable, $\ell = p$) \\
+$7$  & No & No & $6$  & Buena reducción \\
+$11$ & No & No & $8$  & Buena reducción \\
+$13$ & Sí & No & $9$  & Multiplicativa (semiestable, $\ell = q$) \\
+$17$ & Sí & No & $5$  & Multiplicativa (semiestable, $\ell = r$) \\
+$19$ & No & No & $13$ & Buena reducción \\
+\hline
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Verificación formal en Lean 4.36.0 + Mathlib}
+% =====================================================================
+
+El paquete incluye el extracto puro \texttt{\small Teorema1369SemiestabilidadFrey.lean} y el objetivo Lake extendido \texttt{\small Teorema1369SemiestabilidadFreyVerificado.lean}, compilados en serie (\texttt{LEAN\_NUM\_THREADS=1}, \texttt{-j 1}, \texttt{LEAN\_ACTIVOS: 0}) sobre Lean~4.36.0 y Mathlib (\texttt{\small fc4f59e577feb1a4956671bc04ac18aaaf8cd842}), obteniendo \texttt{EXIT\_CODE\_PURO = 0}, \texttt{EXIT\_CODE\_VERIFICADO = 0}, $0$~\texttt{sorry}, $0$~\texttt{sorryAx}, $0$~\texttt{native\_decide} y exclusivamente axiomas estándar.
+
+\begin{table}[ht]
+\centering
+\caption{Correspondencia formal en Lean~4.36.0 + Mathlib del Teorema~\texttt{\#1369}.}
+\label{tab:lean1369}
+\footnotesize
+\begin{tabular}{p{0.31\linewidth} p{0.36\linewidth} p{0.23\linewidth}}
+\hline
+Declaración Lean 4 & Contenido matemático & Axiomas (\texttt{\#print axioms}) \\
+\hline
+\texttt{\small semiestabilidad\_\allowbreak impar\_\allowbreak Frey\_\allowbreak SC10} & Teorema \texttt{\#1369}: buena reducción fuera de $\{p, q, r\}$ y multiplicativa en $\{p, q, r\}$ para todo $\ell > 2$ & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\texttt{\small puente\_\allowbreak invariantes\_\allowbreak Weierstrass\_\allowbreak Frey\_\allowbreak 1369} & Identidades exactas $c_4, c_6, \Delta$ y $c_4^3 - c_6^2 = 1728\Delta$ bajo $b_2^2 + W^2 = C_0$ & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\texttt{\small necesidad\_\allowbreak hipotesis\_\allowbreak 1369} & Contraejemplos exactos para $\ell = 2$, $p = r = 5$ y $k_p = e_p = 0$ & \texttt{propext} \\
+\texttt{\small testigos\_\allowbreak aritmeticos\_\allowbreak Frey\_\allowbreak SC10\_\allowbreak 1369} & Certificación de buena reducción ($\ell \in \{3,7,11,19\}$) y multiplicativa ($\ell \in \{5,13,17\}$) & \texttt{propext} \\
+\texttt{\small teorema\_\allowbreak maestro\_\allowbreak 1369\_\allowbreak semiestabilidad\_\allowbreak Frey} & Conjunción maestra del Teorema~\texttt{\#1369}, puente, necesidad y testigos & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{Bremner1999}
+A. Bremner, \emph{On squares of squares}, Acta Arithmetica \textbf{88} (1999), 289--297.
+\bibitem{Cain2019}
+J. Cain, \emph{The $3 \times 3$ Magic Square of Squares Problem}, nota técnica y compilación histórica (2019).
+\bibitem{RomeYamagishi2023}
+N. Rome y S. Yamagishi, \emph{On the $3 \times 3$ magic square of squares}, arXiv:2306.03893 (2023).
+\bibitem{AuelSinger2024}
+A. Auel y A. Singer, \emph{Geometry of $3 \times 3$ magic squares of squares}, estudio aritmético-geométrico (2024).
+\bibitem{MILOFuente1369}
+G. A. Rojas Avilés, \emph{Fuente interna MILO:} {\small\ttfamily FORMAL\_\allowbreak N3/\allowbreak ViaC\_\allowbreak FreyModular\_\allowbreak y\_\allowbreak CierreParidadSC10\_\allowbreak 8\_\allowbreak 103.lean}, líneas L417--L502 (Sección~8.103, Teorema~\texttt{\#1369}).
+\bibitem{MILODem1369}
+G. A. Rojas Avilés, \emph{Demostración Completa del Teorema \texttt{\#1369}: Semiestabilidad Impar de la Curva de Frey--Hellegouarch en \texttt{\#10 SC}}, documento adjunto \texttt{Demostracion\_Completa\_Teorema\_1369.pdf}, MILO, Honda, Tolima (2026).
+\end{thebibliography}
+
+\end{document}

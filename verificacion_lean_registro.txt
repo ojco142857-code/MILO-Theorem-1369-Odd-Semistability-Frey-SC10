@@ -1,0 +1,23 @@
+=== MILO — Registro de verificación Lean 4.36.0 + Mathlib ===
+Paquete: 26_Teorema_1369_Semiestabilidad_Impar_Frey_SC10
+Teorema: #1369 (semiestabilidad_impar_Frey_SC10, Sección 8.103)
+Toolchain: leanprover/lean4:v4.36.0 | Mathlib: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Modo: compilación en serie (LEAN_NUM_THREADS=1, -j 1)
+
+--- Salida 1: Teorema1369SemiestabilidadFrey.lean ---
+'CuadradosMagicos3x3.Teorema1369.semiestabilidad_impar_Frey_SC10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT_CODE_PURO: 0
+
+--- Salida 2: Teorema1369SemiestabilidadFreyVerificado.lean ---
+'CuadradosMagicos3x3.Teorema1369.puente_invariantes_Weierstrass_Frey_1369' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Teorema1369.necesidad_hipotesis_1369' depends on axioms: [propext]
+'CuadradosMagicos3x3.Teorema1369.testigos_aritmeticos_Frey_SC10_1369' depends on axioms: [propext]
+'CuadradosMagicos3x3.Teorema1369.teorema_maestro_1369_semiestabilidad_Frey' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT_CODE_VERIFICADO: 0
+LEAN_ACTIVOS: 0

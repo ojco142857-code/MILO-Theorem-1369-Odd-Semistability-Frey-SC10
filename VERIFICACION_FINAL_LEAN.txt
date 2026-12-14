@@ -1,0 +1,21 @@
+VERIFICACION FINAL LEAN 4.36.0 + MATHLIB — TEOREMA #1369 (MILO)
+================================================================
+Carpeta: 26_Teorema_1369_Semiestabilidad_Impar_Frey_SC10
+Declaración principal: CuadradosMagicos3x3.Teorema1369.semiestabilidad_impar_Frey_SC10
+Fuente interna: FORMAL_N3/ViaC_FreyModular_y_CierreParidadSC10_8_103.lean (L417-L502)
+EXIT_CODE_PURO: 0
+EXIT_CODE_VERIFICADO: 0
+SORRY: 0 | SORRY_AX: 0 | NATIVE_DECIDE: 0 | LEAN_ACTIVOS: 0
+
+Axiomas (#print axioms):
+'CuadradosMagicos3x3.Teorema1369.semiestabilidad_impar_Frey_SC10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Teorema1369.puente_invariantes_Weierstrass_Frey_1369' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Teorema1369.necesidad_hipotesis_1369' depends on axioms: [propext]
+'CuadradosMagicos3x3.Teorema1369.testigos_aritmeticos_Frey_SC10_1369' depends on axioms: [propext]
+'CuadradosMagicos3x3.Teorema1369.teorema_maestro_1369_semiestabilidad_Frey' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
